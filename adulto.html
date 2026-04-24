@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Chequeo ADULTO</title>
+    <link rel="stylesheet" href="./Css/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Encabezado corporativo -->
+        <div class="header">
+            <div class="logo-section">
+                <a href="home.html" title="Volver al Inicio">
+                    <img src="./IMG/logo-red-salud.png" alt="Logo RedSalud" style="height: 60px; width: auto; vertical-align: middle; cursor: pointer;">
+                </a>
+            </div>
+            <div class="title-section" style="border-radius: 30px;">
+                Lista de Chequeo para Seguridad en Cirugía En RedSalud Iquique - ADULTO
+            </div>
+        </div>
+
+        <!-- Información del Paciente -->
+        <div class="patient-info">
+            <div class="patient-column">
+                <div class="field-group"><span>Nombre:</span><input type="text" id="patient-nombre" autocomplete="off" placeholder="Buscar paciente..."></div>
+                <div class="field-group"><span>Rut:</span><input type="text" id="patient-rut"></div>
+                <div class="field-group"><span>Edad:</span><input type="text" id="patient-edad"></div>
+            </div>
+            <div class="patient-column">
+                <div class="field-group"><span>Fecha:</span><input type="text" placeholder="__/__/____" style="width: 120px;"></div>
+                <div class="field-group"><span>Intervención:</span><input type="text"></div>
+                <div class="field-group"><span>Lateralidad:</span><input type="text"></div>
+            </div>
+            <div class="patient-column" style="justify-content: flex-start;">
+                <div class="field-group">
+                    <span>Cirugía:</span>
+                    &nbsp;Electiva:<input type="checkbox">
+                    &nbsp;Urgencia:<input type="checkbox">
+                    &nbsp;Limpia:<input type="checkbox">
+                </div>
+                <div class="field-group" style="padding-left: 55px;">
+                    Contaminada:<input type="checkbox">
+                    &nbsp;Limpia contaminada:<input type="checkbox">
+                    &nbsp;Séptica, Sucia:<input type="checkbox">
+                </div>
+            </div>
+        </div>
+
+        <!-- Las 3 Columnas Principales -->
+        <div class="main-grid" style="border-bottom: 1px solid var(--border-color);">
+            
+            <!-- Columna 1 -->
+            <div class="column">
+                <div class="column-header" style="background-color: transparent; color: var(--primary-color);">
+                    <strong>ANTES DE LA INDUCCIÓN ANESTÉSICA</strong><br>
+                    <small>FASE 1 ENTRADA: Antes del ingreso al quirófano</small>
+                </div>
+                
+                <div class="check-item">
+                    <span style="color: var(--primary-color);"><strong>Asistente pregunta al paciente y verifica:</strong></span>
+                    <input type="checkbox">
+                </div>
+                <div class="check-item"><span>¿Cuál es su nombre, rut y fecha de nacimiento?</span></div>
+                
+                <div class="check-item">
+                    <span>Verifica brazalete de identificación</span>
+                    <input type="checkbox">
+                </div>
+                
+                <div class="check-item">
+                    <span>¿En qué lugar de su cuerpo será intervenido?</span>
+                    <input type="checkbox">
+                </div>
+                
+                <div class="check-item">
+                    <span>¿Qué procedimiento le será efectuado?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>Verifica en ficha existencia de consentimiento informado completo según protocolo</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>Verifica en ficha la existencia de consentimiento de anestesia</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Verifica localización quirúrgica marcada</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Tiene alergia algún medicamento?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Verifica brazalete de alergias</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Verifica que este realizada evaluación preanestésica</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <!-- Espacio para alinear firma al fondo -->
+                <div style="flex-grow: 1;"></div>
+                
+                <div class="field-group" style="margin-top: 20px;">
+                    <span>Nombre Enfermera:</span><input type="text">
+                </div>
+            </div>
+
+            <!-- Columna 2 -->
+            <div class="column">
+                <div class="column-header" style="background-color: transparent; color: var(--primary-color);">
+                    <strong>ANTES DE LA INCISIÓN DE LA PIEL</strong><br>
+                    <small>FASE 2. PAUSA QUIRÚRGICA: En el quirófano con paciente despierto</small>
+                </div>
+                
+                <div class="check-item">
+                    <span style="color: var(--primary-color);"><strong>Asistente confirma que el equipo quirúrgico se encuentra completo</strong></span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente pregunta a cirujano que confirme verbalmente:</strong></span></div>
+
+                <div class="check-item">
+                    <span>¿Quién es el paciente?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Cuál es el sitio quirúrgico a intervenir (incluye lateralidad)?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Qué procedimiento(s) se efectuará?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Cual es la duración esperada de la intervención? <input type="text" style="width: 80px;"></span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿En cuanto estima las perdidas hemáticas? <input type="text" style="width: 80px;"></span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Existen pasos críticos a realizar en la intervención?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+                
+                <div class="check-item">
+                    <span>Paso crítico: <input type="text" style="width: 150px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Se tomarán muestras para biopsias?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Tiene prevención de enfermedad tromboembólica?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Están las imágenes necesarias para el procedimiento disponibles?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente pregunta al anestesista que confirme verbalmente</strong></span></div>
+
+                <div class="check-item">
+                    <span>¿Está revisada y funcionando la máquina de anestesia?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Están los fármacos disponibles y al alcance de ser usados?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Existen alergias conocidas?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Alergias: <input type="text" style="width: 180px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Existe dificultad en la vía aérea o condiciones de riesgo de aspiración?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>SI existe ¿Hay equipos y ayuda disponible?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Existe riesgo de pérdida hemática > 500 ml? (7ml/kg en niños)</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>SI existe riesgo de pérdida hemática ¿Hay vias venosas instaladas para su manejo?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>SI existe riesgo de pérdida hemática ¿Paciente se encuentra clasificado Grupo RH?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>SI existe riesgo de pérdida hemática ¿Hemocomponentes disponibles?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>¿Tiene el paciente alguna condicion de riesgo a considerar desde su punto de vista?</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Condición de riesgo: <input type="text" style="width: 150px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente pregunta al equipo de Enfermería</strong></span></div>
+
+                <div class="check-item">
+                    <span>¿Están los indicadores que aprueban esterilización del material y equipos a utilizar?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Están los equipos funcionando?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Alguna otra preocupación desde su punto de vista? <input type="text" style="width: 100px;"></span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Está realizado el conteo inicial de textiles e instrumental?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>Observaciones: <input type="text" style="width: 150px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente verifica:</strong></span></div>
+
+                <div class="check-item">
+                    <span>Administración de profilaxis antibiótica en los últimos 60 minutos</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div style="flex-grow: 1;"></div>
+                <div class="field-group" style="margin-top: 20px;">
+                    <span>Nombre Enfermera:</span><input type="text">
+                </div>
+            </div>
+
+            <!-- Columna 3 -->
+            <div class="column">
+                <div class="column-header" style="background-color: transparent; color: var(--primary-color);">
+                    <strong>ANTES QUE EL PACIENTE ABANDONE EL QUIRÓFANO</strong><br>
+                    <small>FASE 3. SALIDA</small>
+                </div>
+                
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente confirma verbalmente con el equipo</strong></span></div>
+
+                <div class="check-item">
+                    <span>Nombre del procedimiento realizado al paciente:<br><input type="text" style="width: 100%; margin-top: 5px;"></span>
+                    <input type="checkbox" style="margin-top: -15px;">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Está correcto el conteo de compresas, gasas, tórulas, pack, material cortopunzante e instrumental?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>¿Están etiquetados e identificadas las muestras biológicas con nombre y orden correspondiente?</span>
+                    <input type="checkbox">
+                </div>
+
+                <div class="check-item">
+                    <span>Existe reporte relacionado con el instrumental</span>
+                    <div class="check-inputs">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Reporte del instrumental: <input type="text" style="width: 120px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item"><span style="color: var(--primary-color);"><strong>Asistente pregunta a cirujano y anestesista</strong></span></div>
+
+                <div class="check-item" style="align-items: flex-start;">
+                    <span>¿Hay preocupaciones claves para la recuperación y manejo del paciente (Ejemplo: Sangrado, compromiso hemodinámico, etc.)?</span>
+                    <div class="check-inputs" style="margin-top: 5px;">
+                        SI <input type="checkbox"> NO <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item">
+                    <span>Preocupaciones: <input type="text" style="width: 150px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div class="check-item" style="margin-bottom: 5px;">
+                    <span>¿A donde irá el paciente? Registrado en ficha clínica</span>
+                </div>
+                <div class="check-item" style="padding-left: 20px;"><span>Recuperación- Sala</span> <input type="checkbox"></div>
+                <div class="check-item" style="padding-left: 20px;"><span>Recuperación-Domicilio</span> <input type="checkbox"></div>
+                <div class="check-item" style="padding-left: 20px;"><span>UTI</span> <input type="checkbox"></div>
+                <div class="check-item" style="padding-left: 20px;"><span>UCI</span> <input type="checkbox"></div>
+
+                <div class="check-item" style="margin-top: 10px;">
+                    <span>Observaciones: <input type="text" style="width: 150px;"></span>
+                    <div class="check-inputs">
+                        NA <input type="checkbox">
+                    </div>
+                </div>
+
+                <div style="flex-grow: 1;"></div>
+                <div class="field-group" style="margin-top: 20px;">
+                    <span>Nombre Enfermera:</span><input type="text">
+                </div>
+            </div>
+
+        </div> <!-- End three columns -->
+
+        <div class="firma-cirujano" style="border: 2px solid var(--border-color); padding: 10px; margin-top: 15px; font-weight: bold; color: var(--primary-color);">
+            Nombre y firma 1° cirujano: <input type="text" style="width: 70%; border:none; border-bottom: 1px solid var(--border-color); outline: none;">
+        </div>
+
+        <!-- =================== PÁGINA 2 =================== -->
+        <div style="page-break-before: always; break-before: page; margin-top: 40px;"></div>
+
+        <div style="display: flex; gap: 40px; align-items: flex-start;">
+            <!-- MITAD IZQUIERDA -->
+            <div style="flex: 1;">
+                
+                <div class="field-group">Antiséptico aseo: <input type="text" style="width: 120px;"> Antiséptico pincelación: <input type="text" style="width: 120px;"></div>
+                <div class="field-group">Vía venosa #: <input type="text" style="width: 40px;"> Catéter venoso central <input type="text" style="width: 80px;"> Línea arterial <input type="text" style="width: 80px;"></div>
+                
+                <div class="check-item" style="justify-content: flex-start; gap: 20px; padding: 5px 0;">
+                    <span>Sello ocular: &nbsp; Si <input type="checkbox"> No <input type="checkbox"></span>
+                </div>
+                
+                <div class="field-group">Cateterismo vesical Sonda foley # <input type="text" style="width: 40px;"> cuff <input type="text" style="width: 40px;"> cc <input type="text" style="width: 40px;"></div>
+                
+                <div class="check-item" style="justify-content: flex-start; gap: 20px; padding: 5px 0;">
+                    <span>Uso de electrobisturí: &nbsp; Si <input type="checkbox"> No <input type="checkbox"></span>
+                    <span>Ubicación placa: <input type="text"></span>
+                </div>
+
+                <div class="field-group">Posición del paciente: <input type="text"> Apoyos: <input type="text"></div>
+                <div class="field-group">Isquemia Ubicación: <input type="text" style="width: 100px;"> Presión: <input type="text" style="width: 60px;"> mmHg Tiempo: <input type="text" style="width: 60px;"></div>
+
+                <br>
+                <div style="color: var(--primary-color); font-weight: bold; margin-bottom: 10px;">Exámenes realizados en pabellón</div>
+                <div class="field-group">Cultivos: <input type="text" style="flex: 1;"></div>
+                <div class="field-group">Biopsia: <input type="text" style="flex: 1;"> Patólogo: <input type="text" style="width: 150px;"></div>
+                <div class="field-group">De Sangre: <input type="text" style="flex: 1;"></div>
+                <div class="field-group">Rayos: <input type="text" style="flex: 1;"></div>
+
+                <br>
+                <div class="section-title" style="text-align: center; font-size: 14px;">RECUENTOS</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Recuento Inicial</th>
+                            <th>1° Recuento</th>
+                            <th>2° Recuento</th>
+                            <th>3° Recuento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="font-weight: bold; color: var(--primary-color);">Compresas</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td style="font-weight: bold; color: var(--primary-color);">Gasas</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td style="font-weight: bold; color: var(--primary-color);">Agujas suturas</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td style="font-weight: bold; color: var(--primary-color);">Bisturí</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    </tbody>
+                </table>
+
+                <br><br>
+                <div class="field-group" style="font-weight: bold; color: var(--primary-color);">
+                    FIRMA PABELLONERO/A: <input type="text" style="flex: 1; border: none; border-bottom: 1px solid var(--primary-color); outline: none;">
+                </div>
+                <div class="field-group" style="font-weight: bold; color: var(--primary-color); margin-top: 25px;">
+                    FIRMA ARSENALERO/A: <input type="text" style="flex: 1; border: none; border-bottom: 1px solid var(--primary-color); outline: none;">
+                </div>
+
+                <br><br>
+                <div class="section-title" style="text-align: center; font-size: 14px;">CONTROLES ESTERILIZACIÓN</div>
+                <table class="data-table">
+                    <tbody>
+                        <tr><td style="color: var(--primary-color); font-weight: bold;">Paquete universal/ropa</td><td style="height: 35px;"><input type="text"></td></tr>
+                        <tr><td style="color: var(--primary-color); font-weight: bold;">Paquete médico/arsenalera</td><td style="height: 35px;"><input type="text"></td></tr>
+                        <tr><td style="color: var(--primary-color); font-weight: bold;">Instrumental quirúrgico</td><td style="height: 35px;"><input type="text"></td></tr>
+                        <tr><td style="color: var(--primary-color); font-weight: bold;">Compresas</td><td style="height: 35px;"><input type="text"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MITAD DERECHA (Braden y Valoración Piel) -->
+            <div style="flex: 1;">
+                
+                <div class="section-title" style="text-align: left; margin-top: 0; font-size: 14px;">ESCALA BRADEN</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Evaluación Riesgo</th>
+                            <th class="col-score" style="width: 18%;">1</th>
+                            <th class="col-score" style="width: 18%;">2</th>
+                            <th class="col-score" style="width: 18%;">3</th>
+                            <th class="col-score" style="width: 18%;">4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="braden-row">
+                            <td class="col-criterio">Percepción</td>
+                            <td class="braden-cell" data-score="1">Componente limitado</td>
+                            <td class="braden-cell" data-score="2">Muy limitado</td>
+                            <td class="braden-cell" data-score="3">Ligeramente limitado</td>
+                            <td class="braden-cell" data-score="4">No limitado</td>
+                        </tr>
+                        <tr class="braden-row">
+                            <td class="col-criterio">Humedad</td>
+                            <td class="braden-cell" data-score="1">Constantemente húmeda</td>
+                            <td class="braden-cell" data-score="2">Muy húmeda</td>
+                            <td class="braden-cell" data-score="3">Ocasionalmente húmeda</td>
+                            <td class="braden-cell" data-score="4">Raramente húmeda</td>
+                        </tr>
+                        <tr class="braden-row">
+                            <td class="col-criterio">Actividad</td>
+                            <td class="braden-cell" data-score="1">Postrado en cama</td>
+                            <td class="braden-cell" data-score="2">En silla de ruedas</td>
+                            <td class="braden-cell" data-score="3">Anda ocasionalmente</td>
+                            <td class="braden-cell" data-score="4">Anda con frecuencia</td>
+                        </tr>
+                        <tr class="braden-row">
+                            <td class="col-criterio">Movilidad</td>
+                            <td class="braden-cell" data-score="1">Completamente inmóvil</td>
+                            <td class="braden-cell" data-score="2">Muy limitado</td>
+                            <td class="braden-cell" data-score="3">Ligeramente limitado</td>
+                            <td class="braden-cell" data-score="4">Sin limitación</td>
+                        </tr>
+                        <tr class="braden-row">
+                            <td class="col-criterio">Nutrición</td>
+                            <td class="braden-cell" data-score="1">Muy deficiente</td>
+                            <td class="braden-cell" data-score="2">Probablemente inadecuada</td>
+                            <td class="braden-cell" data-score="3">Adecuado</td>
+                            <td class="braden-cell" data-score="4">Excelente</td>
+                        </tr>
+                        <tr class="braden-row">
+                            <td class="col-criterio" style="font-size: 11px;">Fuerza de fricción y cizalla</td>
+                            <td class="braden-cell" data-score="1">Problema</td>
+                            <td class="braden-cell" data-score="2">Posibles problemas</td>
+                            <td class="braden-cell" data-score="3">Sin problemas aparente</td>
+                            <td></td> <!-- Vacio intencionalmente -->
+                        </tr>
+                        <tr class="braden-score-row">
+                            <td class="col-criterio" style="font-weight: bold; font-size: 12px;">Puntaje Total <input type="text" id="braden-total" style="width: 35px; margin-left: 5px; text-align: center;" readonly></td>
+                            <td class="braden-risk-cell risk-alto" id="braden-riesgo-alto" style="font-size: 11px;"><strong>Riesgo Alto (y cirugías >2hrs)</strong><br>≤ 12 puntos</td>
+                            <td class="braden-risk-cell risk-mod" id="braden-riesgo-mod" style="font-size: 11px;"><strong>Riesgo Moderado</strong><br>13 - 15 puntos</td>
+                            <td class="braden-risk-cell risk-bajo" id="braden-riesgo-bajo" colspan="2" style="font-size: 11px;"><strong>Riesgo Bajo</strong><br>≥ 16 Puntos</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <br>
+                <div class="section-title" style="text-align: left; font-size: 14px;">VALORACIÓN DE LA PIEL</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Evaluación/horario</th>
+                            <th>Previo Cirugía</th>
+                            <th>Termino Cirugía</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="col-criterio">Céfalo a caudal</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Facial/mucosa oral</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Orejas</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Zona occipital</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Tórax</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Abdomen</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Caderas</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Codos/manos</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Zona sacra/Interglútea</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Zona rotuliana</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Talones/pies</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio" style="font-size: 11px;">Zona circundante a dispositivos</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio" style="font-size: 11px;">Perfusión adecuada en extremidades</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio" style="font-size: 11px;">Áreas de contacto protegidas</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio" style="font-size: 10px;">Signos de alarma (Edema, eritema, lesiones, etc.)</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td class="col-criterio">Presencia de LPP</td><td><input type="text"></td><td><input type="text"></td></tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+
+        <script src="./Js/patient-search.js"></script>
+        <script src="./Js/adulto.js"></script>
+
+        <!-- Botones de Acción -->
+        <div style="text-align: center; margin-top: 40px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <button onclick="fillFormForTesting()" class="btn-test"
+                style="padding: 12px 24px; font-size: 16px; font-weight: bold; background-color: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(40,167,69,0.2);">Llenar Datos (Prueba)</button>
+            <button onclick="validateForm()" class="btn-print"
+                style="padding: 12px 24px; font-size: 16px; font-weight: bold; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,135,132,0.2);">Imprimir</button>
+        </div>
+
+    </div>
+</body>
+</html>
