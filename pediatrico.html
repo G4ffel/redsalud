@@ -463,8 +463,6 @@
 
 
 
-
-
     
 <!-- PARTE 3 ESCALA BRADEN Q  -->
 <div class="section-title">ESCALA BRADEN Q</div>
@@ -581,6 +579,77 @@
         <tr><td class="col-criterio">Presencia de LPP</td><td><input type="text"></td><td><input type="text"></td></tr>
     </tbody>
 </table>
+
+<script>
+function validateForm() {
+    // Check patient info text inputs
+    const patientTexts = document.querySelectorAll('.patient-info input[type="text"]');
+    for (let input of patientTexts) {
+        if (input.value.trim() === '') {
+            alert('Complete todos los campos de información del paciente.');
+            return;
+        }
+    }
+    // Check cirugía checkboxes - at least one
+    const cirugiaCbs = document.querySelectorAll('.patient-info input[type="checkbox"]');
+    let cirugiaOk = false;
+    for (let cb of cirugiaCbs) {
+        if (cb.checked) cirugiaOk = true;
+    }
+    if (!cirugiaOk) {
+        alert('Seleccione al menos una opción en Cirugía.');
+        return;
+    }
+    // Check each check-item
+    const checkItems = document.querySelectorAll('.check-item');
+    for (let item of checkItems) {
+        // Single checkbox
+        const singleCb = item.querySelector('input[type="checkbox"]:not(.check-inputs input)');
+        if (singleCb && !singleCb.checked) {
+            alert('Marque todas las casillas de confirmación.');
+            return;
+        }
+        // Group checkboxes - at least one
+        const group = item.querySelector('.check-inputs');
+        if (group) {
+            const groupCbs = group.querySelectorAll('input[type="checkbox"]');
+            let groupOk = false;
+            for (let cb of groupCbs) {
+                if (cb.checked) groupOk = true;
+            }
+            if (!groupOk) {
+                alert('Seleccione al menos una opción en cada grupo.');
+                return;
+            }
+        }
+        // Text input if present
+        const textInput = item.querySelector('input[type="text"]');
+        if (textInput) {
+            const naCb = item.querySelector('input[type="checkbox"]:last-child'); // Assuming NA is last
+            if (!naCb || !naCb.checked) {
+                if (textInput.value.trim() === '') {
+                    alert('Complete todos los campos de texto requeridos.');
+                    return;
+                }
+            }
+        }
+    }
+    // Check all other text inputs (tables, etc.)
+    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input)');
+    for (let input of allTexts) {
+        if (input.value.trim() === '') {
+            alert('Complete todos los campos de texto.');
+            return;
+        }
+    }
+    // If all validations pass
+    window.print();
+}
+</script>
+
+<div style="text-align: center; margin-top: 20px;">
+    <button onclick="validateForm()" style="padding: 10px 20px; font-size: 16px; background-color: #005a9c; color: white; border: none; border-radius: 5px; cursor: pointer;">Imprimir</button>
+</div>
 
 </div> </body>
 </html>

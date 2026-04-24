@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +29,7 @@
             width: 100%;
             padding: 2rem 0;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
         h1 {
@@ -50,7 +51,7 @@
         .card {
             background: var(--white);
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             width: 300px;
             padding: 2rem;
             text-align: center;
@@ -63,7 +64,7 @@
 
         .card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
             border-color: var(--primary-blue);
         }
 
@@ -86,12 +87,20 @@
         }
 
         /* Estilo específico por tipo de paciente */
-        .card-adulto { border-top: 5px solid #2c3e50; }
-        .card-pediatrico { border-top: 5px solid #e67e22; }
-        .card-neonato { border-top: 5px solid #27ae60; }
+        .card-adulto {
+            border-top: 5px solid #2c3e50;
+        }
 
+        .card-pediatrico {
+            border-top: 5px solid #e67e22;
+        }
+
+        .card-neonato {
+            border-top: 5px solid #27ae60;
+        }
     </style>
 </head>
+
 <body>
 
     <header>
@@ -100,7 +109,7 @@
     </header>
 
     <main class="container">
-        
+
         <a href="adulto.html" class="card card-adulto">
             <span class="card-icon">👤</span>
             <h2>ADULTO</h2>
@@ -122,4 +131,5 @@
     </main>
 
 </body>
+
 </html>
