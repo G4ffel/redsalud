@@ -285,8 +285,35 @@ label { cursor: pointer; }
     opacity: 0.3;
 }
 
+/* Botones de Acción */
+.action-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,135,132,0.3);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.action-btn:hover {
+    background-color: #006d6a;
+    transform: translateY(-2px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
 /* Reglas específicas para impresión en Blanco y Negro */
 @media print {
+    #action-buttons {
+        display: none !important;
+    }
+
     .braden-cell.selected {
         background-color: #ddd !important; 
         color: black !important;

@@ -68,9 +68,21 @@ function showError(element, message) {
     alert(message);
     element.scrollIntoView({ behavior: 'smooth', block: 'center' });
     element.style.outline = '2px solid red';
+    
+    const clearRed = () => {
+        element.style.outline = '';
+        element.removeEventListener('input', clearRed);
+        element.removeEventListener('change', clearRed);
+        element.removeEventListener('click', clearRed);
+    };
+    
+    element.addEventListener('input', clearRed);
+    element.addEventListener('change', clearRed);
+    element.addEventListener('click', clearRed);
+    
     setTimeout(() => {
         element.style.outline = '';
-    }, 3000);
+    }, 3500);
 }
 
 // === Validación del Formulario antes de imprimir ===

@@ -1,11 +1,7 @@
-function validateForm() {
+window.validateForm = function() {
     function showError(element, message) {
         alert(message);
         element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // Efecto visual para resaltar dónde falta el dato
-        const originalOutline = element.style.outline;
-        const originalTransition = element.style.transition;
         
         element.style.transition = 'outline 0.3s';
         element.style.outline = '2px solid red';
@@ -15,9 +11,20 @@ function validateForm() {
             element.focus({preventScroll: true});
         }
         
+        // Quitar el rojo inmediatamente si el usuario interactúa
+        const clearRed = () => {
+            element.style.outline = '';
+            element.removeEventListener('input', clearRed);
+            element.removeEventListener('change', clearRed);
+            element.removeEventListener('click', clearRed);
+        };
+        
+        element.addEventListener('input', clearRed);
+        element.addEventListener('change', clearRed);
+        element.addEventListener('click', clearRed);
+        
         setTimeout(() => {
-            element.style.outline = originalOutline;
-            element.style.transition = originalTransition;
+            element.style.outline = '';
         }, 3500);
     }
 
@@ -201,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Función para rellenar automáticamente el formulario para pruebas
-function fillFormForTesting() {
+window.fillFormForTesting = function() {
     // 1. Limpiar todos los checkboxes primero
     document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
 
