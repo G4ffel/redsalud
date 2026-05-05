@@ -143,11 +143,27 @@ body {
     gap: 30px; 
 }
 
+/* Clases específicas por perfil para colores representativos */
+.card-adulto {
+    --card-color: #2563eb; /* Azul médico clásico */
+    --card-color-rgb: 37, 99, 235;
+}
+
+.card-pediatrico {
+    --card-color: #10b981; /* Verde alegre y tranquilo */
+    --card-color-rgb: 16, 185, 129;
+}
+
+.card-neonato {
+    --card-color: #f59e0b; /* Naranja cálido y tierno */
+    --card-color-rgb: 245, 158, 11;
+}
+
 /* Cards (Rectangulares horizontales tipo banner interior) */
 .action-card {
     background-color: var(--bg-card); /* Tarjetas blancas y limpias */
     border: 1px solid var(--card-border);
-    border-top: 6px solid var(--rs-teal); /* Banda superior turquesa corporativa */
+    border-top: 6px solid var(--card-color, var(--rs-teal)); /* Banda superior con color dinámico */
     border-radius: 8px; /* Bordes suaves */
     text-decoration: none;
     display: flex;
@@ -160,8 +176,8 @@ body {
 
 .action-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 135, 132, 0.1); /* Sombra turquesa sutil al hacer hover */
-    border-color: var(--rs-teal);
+    box-shadow: 0 15px 30px rgba(var(--card-color-rgb, 0, 135, 132), 0.15); /* Sombra dinámica sutil al hacer hover */
+    border-color: var(--card-color, var(--rs-teal));
 }
 
 .card-text {
@@ -189,8 +205,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--rs-teal); /* Íconos en turquesa corporativo */
-    background-color: rgba(0, 135, 132, 0.05); /* Fondo muy sutil detrás del ícono */
+    color: var(--card-color, var(--rs-teal)); /* Íconos con color dinámico */
+    background-color: rgba(var(--card-color-rgb, 0, 135, 132), 0.08); /* Fondo dinámico muy sutil detrás del ícono */
     border-radius: 50%;
     padding: 12px;
 }
