@@ -29,7 +29,7 @@ window.validateForm = function() {
     }
 
     // 1. Check patient info text inputs
-    const patientTexts = document.querySelectorAll('.patient-info input[type="text"]');
+    const patientTexts = document.querySelectorAll('.patient-info input[type="text"], .patient-info input[type="number"], .patient-info input[type="date"]');
     for (let input of patientTexts) {
         if (input.value.trim() === '') {
             let label = input.parentElement.innerText.replace(':', '').trim();
@@ -87,7 +87,7 @@ window.validateForm = function() {
         }
 
         // Text input if present inside check-item
-        const textInput = item.querySelector('input[type="text"]');
+        const textInput = item.querySelector('input[type="text"], input[type="number"]');
         if (textInput) {
             // Ver si hay un checkbox NA cerca que esté marcado
             const naCb = Array.from(item.querySelectorAll('input[type="checkbox"]')).find(cb => {
@@ -105,7 +105,7 @@ window.validateForm = function() {
     }
 
     // 4. Check all other text inputs (tables, field-groups, etc.)
-    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input):not(#braden-total)');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input):not(#braden-total), input[type="number"]:not(.patient-info input):not(.check-item input):not(#braden-total), input[type="date"]:not(.patient-info input):not(.check-item input)');
     for (let input of allTexts) {
         if (input.value.trim() === '') {
             const fg = input.closest('.field-group');
@@ -144,7 +144,11 @@ window.validateForm = function() {
     }
 
     // If all validations pass
-    window.print();
+    if (!window.isExportingPDF && typeof window.showGeneralPrintInstructions === 'function') {
+        window.showGeneralPrintInstructions(() => window.print());
+    } else {
+        window.print();
+    }
 }
 
 // Lógica de Escala Braden Q
@@ -213,12 +217,12 @@ window.fillFormForTesting = function() {
     document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
 
     // 2. Textos
-    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total)');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total), input[type="number"]:not(#braden-total), input[type="date"]');
     allTexts.forEach(input => {
-        if (input.style.width === '40px' || input.style.width === '60px') {
+        if (input.type === 'number') {
             input.value = "10";
-        } else if (input.placeholder === '__/__/____' || (input.parentElement && input.parentElement.innerText.includes('Fecha'))) {
-            input.value = "12/12/2026";
+        } else if (input.type === 'date') {
+            input.value = "2026-12-12";
         } else {
             input.value = "Prueba";
         }

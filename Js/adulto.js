@@ -87,7 +87,7 @@ function showError(element, message) {
 // === Validación del Formulario antes de imprimir ===
 window.validateForm = function() {
     // 1. Textos de info paciente
-    const patientTexts = document.querySelectorAll('.patient-info input[type="text"]');
+    const patientTexts = document.querySelectorAll('.patient-info input[type="text"], .patient-info input[type="number"], .patient-info input[type="date"]');
     for (let input of patientTexts) {
         if (input.value.trim() === '') {
             showError(input, 'Complete todos los campos de información del paciente: ' + (input.previousElementSibling ? input.previousElementSibling.innerText : ''));
@@ -133,7 +133,7 @@ window.validateForm = function() {
         }
 
         // Text input con un checkbox NA al lado
-        const textInput = item.querySelector('input[type="text"]');
+        const textInput = item.querySelector('input[type="text"], input[type="number"]');
         if (textInput && group) {
             const naCb = item.querySelector('.check-inputs input[type="checkbox"]:last-child');
             if (!naCb || !naCb.checked) {
@@ -147,19 +147,24 @@ window.validateForm = function() {
 
     // Si todo está bien, limpiar estilos y abrir diálogo de impresión
     document.querySelectorAll('[style*="outline: 2px solid red"]').forEach(el => el.style.outline = '');
-    window.print();
+    
+    if (!window.isExportingPDF && typeof window.showGeneralPrintInstructions === 'function') {
+        window.showGeneralPrintInstructions(() => window.print());
+    } else {
+        window.print();
+    }
 };
 
 // === Función para autocompletar rápidamente en pruebas ===
 window.fillFormForTesting = function() {
     document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
 
-    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total)');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total), input[type="number"]:not(#braden-total), input[type="date"]');
     allTexts.forEach(input => {
-        if (input.style.width === '40px' || input.style.width === '60px') {
+        if (input.type === 'number') {
             input.value = "10";
-        } else if (input.placeholder === '__/__/____' || (input.parentElement && input.parentElement.innerText.includes('Fecha'))) {
-            input.value = "12/12/2026";
+        } else if (input.type === 'date') {
+            input.value = "2026-12-12";
         } else {
             input.value = "Prueba";
         }

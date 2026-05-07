@@ -59,11 +59,25 @@ body {
     margin-bottom: 4px;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="number"],
+input[type="date"] {
     border: none;
     border-bottom: 1px solid #ccc;
     flex-grow: 1;
     font-size: 10px;
+    background-color: transparent;
+    outline: none;
+}
+
+/* Ocultar flechas del input de tipo número */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
 }
 
 /* Tres Columnas Principales */
@@ -183,12 +197,14 @@ label { cursor: pointer; }
     text-align: center;
 }
 
-.data-table input[type="text"] {
+.data-table input[type="text"],
+.data-table input[type="number"] {
     width: 100%;
     border: none;
     background: transparent;
     padding: 0;
     margin: 0;
+    text-align: center;
 }
 
 .braden-score-row td {
