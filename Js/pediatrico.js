@@ -105,7 +105,7 @@ window.validateForm = function() {
     }
 
     // 4. Check all other text inputs (tables, field-groups, etc.)
-    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input):not(#braden-total), input[type="number"]:not(.patient-info input):not(.check-item input):not(#braden-total), input[type="date"]:not(.patient-info input):not(.check-item input)');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input):not(#braden-total):not([disabled]), input[type="number"]:not(.patient-info input):not(.check-item input):not(#braden-total):not([disabled]), input[type="date"]:not(.patient-info input):not(.check-item input):not([disabled])');
     for (let input of allTexts) {
         if (input.value.trim() === '') {
             const fg = input.closest('.field-group');
@@ -217,7 +217,7 @@ window.fillFormForTesting = function() {
     document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
 
     // 2. Textos
-    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total), input[type="number"]:not(#braden-total), input[type="date"]');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total):not([disabled]), input[type="number"]:not(#braden-total):not([disabled]), input[type="date"]:not([disabled])');
     allTexts.forEach(input => {
         if (input.type === 'number') {
             input.value = "10";

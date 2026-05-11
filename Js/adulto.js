@@ -90,7 +90,9 @@ window.validateForm = function() {
     const patientTexts = document.querySelectorAll('.patient-info input[type="text"], .patient-info input[type="number"], .patient-info input[type="date"]');
     for (let input of patientTexts) {
         if (input.value.trim() === '') {
-            showError(input, 'Complete todos los campos de información del paciente: ' + (input.previousElementSibling ? input.previousElementSibling.innerText : ''));
+            let label = input.previousElementSibling ? input.previousElementSibling.innerText.replace(':', '').trim() : '';
+            if(!label && input.parentElement) label = input.parentElement.innerText.replace(':', '').trim();
+            showError(input, 'Complete el campo de información del paciente: ' + label);
             return;
         }
     }
@@ -102,19 +104,29 @@ window.validateForm = function() {
         if (cb.checked) cirugiaOk = true;
     }
     if (!cirugiaOk) {
-        showError(cirugiaCbs[0].parentElement, 'Seleccione al menos una opción en el tipo de Cirugía.');
+        const cirugiaGroup = document.querySelector('.patient-info > div:nth-child(3)') || cirugiaCbs[0].parentElement;
+        showError(cirugiaGroup, 'Seleccione al menos una opción en el tipo de Cirugía.');
         return;
     }
 
-    // 3. Items de la checklist (columnas)
-    const checkItems = document.querySelectorAll('.three-columns .check-item');
+    // 3. Items de la checklist
+    const checkItems = document.querySelectorAll('.check-item');
     for (let item of checkItems) {
-        const textSpan = item.querySelector('span') ? item.querySelector('span').innerText : '';
+        let questionText = "esta opción";
+        const span = item.querySelector('span');
+        const strong = item.querySelector('strong');
+        if (span && span.innerText.trim()) {
+            questionText = span.innerText.trim();
+        } else if (strong && strong.innerText.trim()) {
+            questionText = strong.innerText.trim();
+        } else {
+            questionText = item.innerText.replace(/SI|NO|NA/g, '').trim();
+        }
 
         // Checkbox individual
-        const singleCb = item.querySelector('input[type="checkbox"]:not(.check-inputs input)');
-        if (singleCb && !singleCb.checked && !textSpan.includes('¿Cuál es su nombre') && !textSpan.includes('Asistente')) {
-            showError(item, 'Falta confirmar la casilla de: "' + textSpan + '"');
+        const singleCbOrig = item.querySelector('input[type="checkbox"]:not(.check-inputs input)');
+        if (singleCbOrig && !singleCbOrig.checked && !questionText.includes('¿Cuál es su nombre') && !questionText.includes('Asistente')) {
+            showError(item, 'Falta confirmar la casilla de: "' + questionText + '"');
             return;
         }
         
@@ -127,21 +139,64 @@ window.validateForm = function() {
                 if (cb.checked) groupOk = true;
             }
             if (!groupOk) {
-                showError(item, 'Falta seleccionar una opción (SI/NO/NA) para: "' + textSpan + '"');
+                showError(group, 'Seleccione una opción (Ej: SI/NO/NA) en: "' + questionText + '"');
                 return;
             }
         }
 
         // Text input con un checkbox NA al lado
         const textInput = item.querySelector('input[type="text"], input[type="number"]');
-        if (textInput && group) {
-            const naCb = item.querySelector('.check-inputs input[type="checkbox"]:last-child');
+        if (textInput) {
+            const naCb = Array.from(item.querySelectorAll('input[type="checkbox"]')).find(cb => {
+                const parentText = cb.parentElement ? cb.parentElement.innerText : '';
+                return parentText.includes('NA') || (cb.nextSibling && cb.nextSibling.textContent && cb.nextSibling.textContent.includes('NA'));
+            });
+
             if (!naCb || !naCb.checked) {
                 if (textInput.value.trim() === '') {
-                    showError(textInput, 'Complete el campo de texto requerido para: "' + textSpan + '" (o marque NA).');
+                    showError(textInput, 'Complete el campo de texto para: "' + questionText + '" (o marque NA si aplica)');
                     return;
                 }
             }
+        }
+    }
+
+    // 4. Check all other text inputs (tables, field-groups, etc.)
+    const allTexts = document.querySelectorAll('input[type="text"]:not(.patient-info input):not(.check-item input):not(#braden-total):not([disabled]), input[type="number"]:not(.patient-info input):not(.check-item input):not(#braden-total):not([disabled]), input[type="date"]:not(.patient-info input):not(.check-item input):not([disabled])');
+    for (let input of allTexts) {
+        if (input.value.trim() === '') {
+            const fg = input.closest('.field-group');
+            if (fg) {
+                const naCb = fg.querySelector('input[type="checkbox"]');
+                if (naCb && naCb.checked) {
+                    continue; // NA está marcado, se permite vacío
+                }
+            }
+
+            let contextMsg = 'Complete este campo de texto.';
+            const tr = input.closest('tr');
+            if (tr) {
+                const criterio = tr.querySelector('.col-criterio');
+                if (criterio) {
+                    contextMsg = 'Complete el valor en la tabla para: ' + criterio.innerText.trim();
+                }
+            } else if (fg) {
+                contextMsg = 'Falta completar información en: ' + fg.innerText.split(':')[0].trim();
+            } else if (input.previousSibling && input.previousSibling.textContent && input.previousSibling.textContent.trim()) {
+                contextMsg = 'Complete el campo: ' + input.previousSibling.textContent.trim();
+            }
+            showError(input, contextMsg);
+            return;
+        }
+    }
+
+    // 5. Escala Braden check
+    const bradenRows = document.querySelectorAll('.braden-row');
+    for (let row of bradenRows) {
+        if (!row.querySelector('.selected')) {
+            const criterio = row.querySelector('.col-criterio').innerText.trim();
+            showError(row, 'Falta seleccionar una opción en la Escala Braden para: "' + criterio + '"');
+            return;
         }
     }
 
@@ -159,7 +214,7 @@ window.validateForm = function() {
 window.fillFormForTesting = function() {
     document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
 
-    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total), input[type="number"]:not(#braden-total), input[type="date"]');
+    const allTexts = document.querySelectorAll('input[type="text"]:not(#braden-total):not([disabled]), input[type="number"]:not(#braden-total):not([disabled]), input[type="date"]:not([disabled])');
     allTexts.forEach(input => {
         if (input.type === 'number') {
             input.value = "10";
